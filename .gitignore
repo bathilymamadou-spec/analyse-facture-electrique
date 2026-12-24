@@ -1,0 +1,5 @@
+# Fichiers générés par Scala CLI, Metals et l'éditeur
+.bsp/
+.metals/
+.scala-build/
+.vscode/
