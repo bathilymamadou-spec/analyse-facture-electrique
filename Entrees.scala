@@ -1,21 +1,18 @@
-import java.io.FileNotFoundException
-import java.nio.charset.CharacterCodingException
+import java.io.IOException
 import scala.io.Source
-import scala.util.Using
 
 // Bords impurs : les seules fonctions du programme qui lisent un fichier ou affichent.
 
 // Lit toutes les lignes du fichier, en-tête compris.
-// Un fichier illisible ne fait pas planter le programme : il donne un Left avec le motif.
-// Using ferme le fichier dans tous les cas, même en cas d'erreur.
+// Right(lignes) si la lecture réussit, Left(message) sinon.
 def lireFichier(chemin: String): Either[String, List[String]] =
-  Using(Source.fromFile(chemin, "UTF-8"))(source => source.getLines().toList)
-    .toEither
-    .left.map {
-      case _: FileNotFoundException    => s"Fichier introuvable ou inaccessible : $chemin"
-      case _: CharacterCodingException => s"Le fichier n'est pas encodé en UTF-8 : $chemin"
-      case erreur                      => s"Lecture impossible de $chemin : ${erreur.getMessage}"
-    }
+  try
+    val source = Source.fromFile(chemin, "UTF-8")
+    val lignes = source.getLines().toList
+    source.close()
+    Right(lignes)
+  catch
+    case erreur: IOException => Left(s"Impossible de lire le fichier : $chemin")
 
 // Barème de la séance 1 et abonnés du fichier fourni.
 // Un mois est anormal à partir de 2 fois la médiane de l'abonné.

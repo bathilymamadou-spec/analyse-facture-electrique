@@ -29,9 +29,10 @@ def detecterRemisesAZero(releves: List[Releve]): List[Anomalie] =
   val relevesParAbonne = releves.groupBy(releve => releve.abonne).toList.sortBy(_._1)
   relevesParAbonne.flatMap { case (abonne, relevesAbonne) =>
     val chronologiques = relevesAbonne.sortBy(releve => (releve.annee, releve.mois, releve.numeroLigne))
-    chronologiques.zip(chronologiques.drop(1)).collect {
-      case (precedent, suivant) if suivant.index < precedent.index =>
-        Anomalie(abonne, suivant.annee, suivant.mois, TypeAnomalie.CompteurRemplace, suivant.numeroLigne,
-          s"l'index passe de ${precedent.index} à ${suivant.index}")
+    val paires = chronologiques.zip(chronologiques.drop(1))
+    val baisses = paires.filter { case (precedent, suivant) => suivant.index < precedent.index }
+    baisses.map { case (precedent, suivant) =>
+      Anomalie(abonne, suivant.annee, suivant.mois, TypeAnomalie.CompteurRemplace, suivant.numeroLigne,
+        s"l'index passe de ${precedent.index} à ${suivant.index}")
     }
   }
