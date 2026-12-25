@@ -1,12 +1,15 @@
-// Calcul du montant de la facture, en FCFA, toutes taxes comprises.
+// Fonction qui calcule montant de la facture
 def calculerMontant(consommation: Int, bareme: Bareme): Long =
   val tranches = bareme.tranches.sortBy(tranche => tranche.debutKwh)
-  // La dernière tranche n'a pas de suivante
   val finsDeTranche = tranches.drop(1).map(tranche => tranche.debutKwh) :+ consommation
-  val coutConsommation = tranches.zip(finsDeTranche).map { case (tranche, fin) =>
+  val couples = tranches.zip(finsDeTranche)  //Couple composé de la tranche et de sa fin
+  //Liste des coûts par tranche
+  val couts = couples.map { case (tranche, fin) =>
     val kwhDansLaTranche = (consommation.min(fin) - tranche.debutKwh).max(0)
     kwhDansLaTranche.toLong * tranche.prixFcfaParKwh
-  }.sum
+  }
+  val coutConsommation = couts.sum
+  //Calcul
   (coutConsommation + bareme.redevanceFixeFcfa) * (100 + bareme.tvaPourcent) / 100
 
 // Facture d'un relevé
@@ -14,14 +17,12 @@ def facturer(releve: Releve, bareme: Bareme): Facture =
   Facture(releve.abonne, releve.annee, releve.mois, releve.consommation,
     calculerMontant(releve.consommation, bareme))
 
-// Sépare les relevés en dans leur ordre d'origine.
-// Pour un même abonné et un même mois, on garde la première ligne du fichier.
+// Sépare les relevés dans leur ordre d'origine.
 def retirerDoublons(releves: List[Releve]): (List[Releve], List[Releve]) =
-  val lignesGardees = releves
-    .groupBy(releve => (releve.abonne, releve.annee, releve.mois))
-    .values
-    .map(memeMois => memeMois.map(releve => releve.numeroLigne).min)
-    .toSet
+  val groupes = releves.groupBy(releve => (releve.abonne, releve.annee, releve.mois))
+  val listes = groupes.values
+  val premieresLignes = listes.map(memeMois => memeMois.map(releve => releve.numeroLigne).min)
+  val lignesGardees = premieresLignes.toSet
   releves.partition(releve => lignesGardees.contains(releve.numeroLigne))
 
 // Un index de compteur ne peut qu'augmenter
