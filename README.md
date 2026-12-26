@@ -53,8 +53,15 @@ scala-cli run src --main-class lancer -- releves-electricite.csv
 
 ```bash
 scala-cli run src tests/TestsLecture.scala --main-class testerLecture
-scala-cli run src tests/Analyse.test.scala --main-class testsAnalyse
 scala-cli test src tests/Facturation.test.scala tests/Entrees.test.scala
+```
+
+Les tests Analyse ont un `@main`, mais scala-cli réserve les fichiers
+`.test.scala` au mode test : on lance donc une copie renommée.
+
+```bash
+cp tests/Analyse.test.scala tests/TestsAnalyse.scala
+scala-cli run src tests/TestsAnalyse.scala --main-class testsAnalyse
 ```
 
 Sur le fichier de données fourni : 37 relevés valides, 7 lignes rejetées,
