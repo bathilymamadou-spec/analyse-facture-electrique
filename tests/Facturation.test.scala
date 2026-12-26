@@ -19,6 +19,13 @@ class FacturationTest extends munit.FunSuite:
     assertEquals(calculerMontant(0, bareme), 1180L)
   }
 
+  test("calculerMontant : cas limite, exactement 50 et 150 kWh, les bornes des tranches") {
+    assertEquals(calculerMontant(50, bareme), 6490L)
+    assertEquals(calculerMontant(51, bareme), 6619L)
+    assertEquals(calculerMontant(150, bareme), 19470L)
+    assertEquals(calculerMontant(151, bareme), 19629L)
+  }
+
   //Relevés utilisés dans les tests suivants
   val juillet = Releve(37, "Aminata SARR", 2025, 7, 30394, 224)
   val aout = Releve(38, "Aminata SARR", 2025, 8, 30940, 546)
@@ -76,4 +83,9 @@ class FacturationTest extends munit.FunSuite:
 
   test("detecterRemisesAZero : cas limite, liste vide") {
     assertEquals(detecterRemisesAZero(Nil), Nil)
+  }
+
+  test("detecterRemisesAZero : cas limite, index inchangé, aucune anomalie") {
+    val sansConsommation = Releve(38, "Aminata SARR", 2025, 8, 30394, 0)
+    assertEquals(detecterRemisesAZero(List(juillet, sansConsommation)), Nil)
   }

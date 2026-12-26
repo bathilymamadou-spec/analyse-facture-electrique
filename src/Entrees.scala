@@ -8,9 +8,9 @@ import scala.io.Source
 def lireFichier(chemin: String): Either[String, List[String]] =
   try
     val source = Source.fromFile(chemin, "UTF-8")
-    val lignes = source.getLines().toList
+    val texte = source.mkString
     source.close()
-    Right(lignes)
+    Right(texte.linesIterator.toList)
   catch
     case erreur: IOException => Left(s"Impossible de lire le fichier : $chemin")
 
@@ -33,3 +33,6 @@ val parametresReels: Parametres = Parametres(
       val lecture = lireReleves(lignes, parametresReels.abonnesConnus)
       val rapport = produireRapport(lecture, parametresReels)
       formaterRapport(rapport).foreach(ligne => println(ligne))
+      // Les relevés d'une autre année ne sont pas facturés, on le dit
+      val horsAnnee = lecture.releves.filter(releve => releve.annee != parametresReels.annee)
+      horsAnnee.foreach(releve => println(s"Ligne ${releve.numeroLigne} : non facturée, année ${releve.annee} non étudiée"))
