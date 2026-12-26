@@ -20,8 +20,8 @@ def facturer(releve: Releve, bareme: Bareme): Facture =
 // Sépare les relevés dans leur ordre d'origine.
 def retirerDoublons(releves: List[Releve]): (List[Releve], List[Releve]) =
   val groupes = releves.groupBy(releve => (releve.abonne, releve.annee, releve.mois))
-  val listes = groupes.values
-  val premieresLignes = listes.map(memeMois => memeMois.map(releve => releve.numeroLigne).min)
+  val relevesParMois = groupes.values
+  val premieresLignes = relevesParMois.map(memeMois => memeMois.map(releve => releve.numeroLigne).min)
   val lignesGardees = premieresLignes.toSet
   releves.partition(releve => lignesGardees.contains(releve.numeroLigne))
 
