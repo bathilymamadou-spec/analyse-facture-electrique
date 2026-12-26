@@ -1,4 +1,4 @@
-// Détermination de la médiane de la consommation
+// Détermination de la médiane de la consommation par client
 private def mediane(xs: List[Int]): Double =
   val triees = xs.sorted
   triees.length match

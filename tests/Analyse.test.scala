@@ -1,12 +1,4 @@
-// Tests de la partie C (Analyse) — Oulimata
-// Valeurs attendues ancrées hors du code : factures du LISEZMOI
-// (43 kWh -> 5 746, troncature), formule du TP n°1 (200 kWh -> 27 435),
-// consommations réelles du fichier (médiane de Fatou 45,5, août 117).
-// Le test pipeline suppose les parties A et B écrites ; les autres ne
-// dépendent que de la partie C.
-// À déposer dans tests/ du dépôt du groupe, à côté de Facturation.test.scala.
-// Lancer (une fois Lecture.scala déposé, car Entrees.scala appelle lireReleves) :
-// scala-cli run Modeles.scala Lecture.scala Facturation.scala Analyse.scala Entrees.scala tests/Analyse.test.scala --main-class testsAnalyse
+// Tests de la partie C (Analyse)
 
 def verifier[A](nom: String, obtenu: A, attendu: A): Boolean =
   if obtenu == attendu then { println(s"OK    $nom"); true }
