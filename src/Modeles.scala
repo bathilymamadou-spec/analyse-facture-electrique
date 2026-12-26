@@ -1,3 +1,4 @@
+//> using scala 3.10.1
 // Types partagés par les trois parties (voir le jalon 1)
 
 // ----- Lecture -----
@@ -35,7 +36,7 @@ case class Facture(abonne: String, annee: Int, mois: Int,
 enum TypeAnomalie(val libelle: String):
   case CompteurRemplace   extends TypeAnomalie("index remis à zéro (compteur remplacé)")
   case ConsommationElevee extends TypeAnomalie("consommation anormalement élevée")
-  case DoublonEcarte      extends TypeAnomalie("relevé écarté car est un doublon")
+  case DoublonEcarte      extends TypeAnomalie("relevé écarté : même abonné, même mois")
 
 case class Anomalie(abonne: String, annee: Int, mois: Int,
                     genre: TypeAnomalie, numeroLigne: Int, explication: String)

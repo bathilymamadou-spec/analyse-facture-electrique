@@ -35,7 +35,8 @@ private def validerDate(numeroLigne: Int, ligne: String,
   else
     decouperLigne(date, '-') match
       case List(a, m, j)
-          if a.length == 4 && m.length == 2 && j.length == 2 =>
+          if a.length == 4 && m.length == 2 && j.length == 2 &&
+             date.forall(c => c.isDigit || c == '-') =>
         (a.toIntOption, m.toIntOption, j.toIntOption) match
           case (Some(annee), Some(mois), Some(jour))
               if mois >= 1 && mois <= 12 &&
