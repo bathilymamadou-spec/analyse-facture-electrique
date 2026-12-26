@@ -24,7 +24,7 @@ remplacé.
 
 ```
 src/     Modeles.scala  Lecture.scala  Facturation.scala  Analyse.scala  Entrees.scala
-tests/   TestsLecture.scala  Facturation.test.scala  Analyse.test.scala  Entrees.test.scala
+tests/   Lecture.test.scala  Facturation.test.scala  Analyse.test.scala  Entrees.test.scala
 ```
 
 ## Conception
@@ -34,34 +34,25 @@ tests/   TestsLecture.scala  Facturation.test.scala  Analyse.test.scala  Entrees
 - Les motifs de rejet et les types d'anomalie sont des enums typées.
 - `produireRapport` est la fonction pure centrale : elle prend le résultat de
   lecture et les paramètres, et rend le rapport complet, sans lire ni afficher.
-- Les anomalies sont détectées sur tous les relevés valides **avant** le retrait
+- Les remises à zéro sont détectées sur tous les relevés de l'année **avant** le retrait
   des doublons, sinon le compteur remplacé disparaîtrait avec le doublon écarté.
 - Montants en FCFA entiers. Barème de la séance 1 : tranches à partir de
   0 / 50 / 150 kWh à 90 / 110 / 135 FCFA le kWh, redevance fixe 1 000 FCFA,
   TVA 18 %, troncature à l'entier (43 kWh → 5 746 FCFA).
-- Règles du module : aucun `var`, `while`, `return`, `.get`, aucune collection mutable.
+- Règles du module respectées : ni variable modifiable, ni boucle impérative, ni collection mutable.
 
 ## Lancer le programme
 
 Avec [scala-cli](https://scala-cli.virtuslab.org/) :
 
 ```bash
-scala-cli run src --main-class lancer -- releves-electricite.csv
+scala-cli run . -- releves-electricite.csv
 ```
 
-## Lancer les tests
+## Lancer tous les tests
 
 ```bash
-scala-cli run src tests/TestsLecture.scala --main-class testerLecture
-scala-cli test src tests/Facturation.test.scala tests/Entrees.test.scala
-```
-
-Les tests Analyse ont un `@main`, mais scala-cli réserve les fichiers
-`.test.scala` au mode test : on lance donc une copie renommée.
-
-```bash
-cp tests/Analyse.test.scala tests/TestsAnalyse.scala
-scala-cli run src tests/TestsAnalyse.scala --main-class testsAnalyse
+scala-cli test .
 ```
 
 Sur le fichier de données fourni : 37 relevés valides, 7 lignes rejetées,
