@@ -21,8 +21,7 @@ def facturer(releve: Releve, bareme: Bareme): Facture =
 def retirerDoublons(releves: List[Releve]): (List[Releve], List[Releve]) =
   val groupes = releves.groupBy(releve => (releve.abonne, releve.annee, releve.mois))
   val relevesParMois = groupes.values
-  val premieresLignes = relevesParMois.map(memeMois => memeMois.map(releve => releve.numeroLigne).min)
-  val lignesGardees = premieresLignes.toSet
+  val lignesGardees = relevesParMois.map(memeMois => memeMois.map(releve => releve.numeroLigne).min).toSet
   releves.partition(releve => lignesGardees.contains(releve.numeroLigne))
 
 // Un index de compteur ne peut qu'augmenter
