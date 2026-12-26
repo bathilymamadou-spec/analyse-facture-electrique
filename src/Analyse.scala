@@ -4,7 +4,7 @@ private def mediane(xs: List[Int]): Double =
   triees.length match
     case 0 => 0.0
     case n if n % 2 == 1 => triees(n / 2).toDouble
-    case n => (triees(n / 2 - 1) + triees(n / 2)) / 2.0
+    case n => (triees(n / 2 - 1).toDouble + triees(n / 2)) / 2.0
 
 // Résumé de l'année d'une personne
 def recapitulerAbonne(abonne: String, annee: Int, factures: List[Facture]): RecapAnnuel =
@@ -14,6 +14,15 @@ def recapitulerAbonne(abonne: String, annee: Int, factures: List[Facture]): Reca
   val consommationTotale = sesFactures.map(facture => facture.consommation).sum
   val montantTotal = sesFactures.map(facture => facture.montantFcfa).sum
   RecapAnnuel(abonne, sesFactures.length, moisManquants, consommationTotale, montantTotal)
+
+// Compare la consommation d'un relevé à l'avancée de l'index depuis le mois précédent
+private def controlerIndex(releve: Releve, relevesAbonne: List[Releve]): String =
+  relevesAbonne.find(autre => autre.annee == releve.annee && autre.mois == releve.mois - 1) match
+    case None => "index du mois précédent absent, écart non vérifiable"
+    case Some(precedent) =>
+      val ecart = releve.index - precedent.index
+      if ecart == releve.consommation then "confirmé par l'index : consommation réellement anormale"
+      else s"non confirmé par l'index (écart de $ecart) : compteur ou relevé à contrôler"
 
 // Détection des mois bizarres
 // Par abonné : un mois est anormal si sa consommation atteint au moins facteur × médiane des consommations de cet abonné. 
@@ -28,7 +37,7 @@ def detecterConsommationsAnormales(releves: List[Releve], facteur: Double): List
       val seuil = facteur * m
       val moisAnormaux = relevesAbonne.filter(releve => releve.consommation >= seuil).sortBy(releve => (releve.annee, releve.mois))
       moisAnormaux.map(releve => Anomalie(abonne, releve.annee, releve.mois, TypeAnomalie.ConsommationElevee, releve.numeroLigne,
-          f"${releve.consommation} kWh = ${releve.consommation / m}%.2f × la médiane $m".replace('.', ',')))
+          f"${releve.consommation} kWh = ${releve.consommation / m}%.2f × la médiane $m".replace('.', ',') + " ; " + controlerIndex(releve, relevesAbonne)))
   }
 
 // Production du rapport 
@@ -40,7 +49,7 @@ def produireRapport(lecture: ResultatLecture, parametres: Parametres): Rapport =
 // retirerDoublons,les écartés deviennent des anomalies DoublonEcarte
   val (relevesGardes, relevesEcartes) = retirerDoublons(relevesDeLAnnee) 
   val anomaliesDoublon = relevesEcartes.map(releve =>
-    Anomalie(releve.abonne, releve.annee, releve.mois, TypeAnomalie.DoublonEcarte, releve.numeroLigne, "même abonné, même mois : doublon écarté"))
+    Anomalie(releve.abonne, releve.annee, releve.mois, TypeAnomalie.DoublonEcarte, releve.numeroLigne, s"index ${releve.index}, ${releve.consommation} kWh, non facturé"))
  // On facture 
   val factures = relevesGardes.map(releve => facturer(releve, parametres.bareme))
 // On detecte les consommations anormales sur les relevés gardés 
