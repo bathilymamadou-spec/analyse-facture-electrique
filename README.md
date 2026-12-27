@@ -61,5 +61,5 @@ Sur le fichier de données fourni : 37 relevés valides, 7 lignes rejetées,
 ## Jalons
 
 - **J1** — signatures des fonctions publiques et répartition : envoyé le 21 décembre 2026.
-- **J2** — code qui compile, fonctions testées : en cours.
-- **J3** — programme qui tourne sur un cas complet.
+- **J2** — code qui compile, fonctions testées : terminé.
+- **J3** — programme qui tourne sur un cas complet : en préparation.
