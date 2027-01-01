@@ -1,12 +1,12 @@
 # Sujet 6 : Analyseur de factures d'électricité
 
-Projet de programmation fonctionnelle **INF24031** (Scala 3.10.1), UAM — Polytech Diamniadio.
+Projet de programmation fonctionnelle
 
 Un abonné conteste sa facture d'août. À partir des relevés bruts du compteur
 (`releves-electricite.csv` : abonné, date, index, consommation), le programme
 recalcule les douze mois de factures selon le barème par tranches, produit un
 récapitulatif annuel par abonné et signale les mois anormaux. Il ne plante
-jamais sur une ligne mal formée : chaque ligne rejetée est rapportée avec son
+jamais sur une ligne mal formée et chaque ligne rejetée est rapportée avec son
 numéro et son motif, et un index remis à zéro est détecté comme un compteur
 remplacé.
 
@@ -54,12 +54,3 @@ scala-cli run . -- releves-electricite.csv
 ```bash
 scala-cli test .
 ```
-
-Sur le fichier de données fourni : 37 relevés valides, 7 lignes rejetées,
-36 factures après retrait du doublon.
-
-## Jalons
-
-- **J1** — signatures des fonctions publiques et répartition : envoyé le 21 décembre 2026.
-- **J2** — code qui compile, fonctions testées : terminé.
-- **J3** — programme qui tourne sur un cas complet : en préparation.
